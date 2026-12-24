@@ -62,3 +62,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 The package installs no vendored binaries and does not download executable code at runtime. It invokes the system-provided `ffmpeg`, `ffprobe`, and `ffplay`.
+
+## Credits
+
+The oak-and-flame icon concept and update workflow direction were provided by Patrick Hedden (`@py-oak`).
