@@ -40,7 +40,7 @@ sudo apt update
 sudo apt upgrade oakfre-player
 ```
 
-APT archive signing key fingerprint: `CE31 7D40 5871 3E4F CF1E 93CE FF25 0E63 9F7D 10CD`.
+APT archive signing key fingerprint: `20B5 0240 4198 0854 B905 87E2 5798 A483 2699 AD76`.
 
 Each published GitHub release updates the APT repository. Repository maintainers must configure the `APT_SIGNING_KEY` Actions secret with the private key matching the fingerprint above.
 
