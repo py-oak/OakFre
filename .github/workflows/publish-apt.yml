@@ -3,6 +3,12 @@ name: Publish APT repository
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag to publish to APT
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -23,14 +29,15 @@ jobs:
       - name: Install repository tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y dpkg-dev
+          sudo apt-get install -y apt-utils dpkg-dev
 
       - name: Download release package
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
           mkdir -p "$RUNNER_TEMP/release"
-          gh release download "$GITHUB_REF_NAME" \
+          gh release download "$RELEASE_TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --pattern 'oakfre-player_*_all.deb' \
             --dir "$RUNNER_TEMP/release"
