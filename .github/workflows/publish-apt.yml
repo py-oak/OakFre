@@ -1,0 +1,100 @@
+name: Publish APT repository
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Install repository tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev
+
+      - name: Download release package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          gh release download "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern 'oakfre-player_*_all.deb' \
+            --dir "$RUNNER_TEMP/release"
+          package=$(find "$RUNNER_TEMP/release" -maxdepth 1 -name 'oakfre-player_*_all.deb' -print -quit)
+          test -n "$package"
+          mkdir -p site/apt/pool/main/o
+          cp "$package" site/apt/pool/main/o/
+
+      - name: Build APT indexes
+        run: |
+          architectures="amd64 arm64 armhf i386 ppc64el riscv64 s390x"
+          cd site/apt
+          for architecture in $architectures; do
+            index="dists/stable/main/binary-$architecture"
+            mkdir -p "$index"
+            dpkg-scanpackages --arch all pool /dev/null > "$index/Packages"
+            gzip -n -9c "$index/Packages" > "$index/Packages.gz"
+          done
+          cd dists/stable
+          apt-ftparchive release . > "$RUNNER_TEMP/Release.checksums"
+          {
+            printf '%s\n' \
+              'Origin: py-oak' \
+              'Label: OakFre' \
+              'Suite: stable' \
+              'Codename: stable' \
+              "Architectures: $architectures" \
+              'Components: main' \
+              'Description: OakFre Debian packages'
+            cat "$RUNNER_TEMP/Release.checksums"
+          } > Release
+          rm "$RUNNER_TEMP/Release.checksums"
+
+      - name: Sign APT metadata
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: |
+          if [ -z "$APT_SIGNING_KEY" ]; then
+            echo "::error::Configure the APT_SIGNING_KEY repository secret before publishing releases."
+            exit 1
+          fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          install -d -m 0700 "$GNUPGHOME"
+          printf '%s\n' "$APT_SIGNING_KEY" | gpg --batch --import
+          fingerprint=$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1 == "fpr" { print $10; exit }')
+          test -n "$fingerprint"
+          cd site/apt/dists/stable
+          gpg --batch --local-user "$fingerprint" --clearsign --output InRelease Release
+          gpg --batch --local-user "$fingerprint" --armor --detach-sign --output Release.gpg Release
+
+      - name: Add Pages landing page
+        run: |
+          printf '%s\n' \
+            '<!doctype html>' \
+            '<html lang="en"><meta charset="utf-8"><title>OakFre APT repository</title>' \
+            '<p>OakFre packages are available at <a href="./apt/">the APT repository</a>.</p>' \
+            '</html>' > site/index.html
+          touch site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

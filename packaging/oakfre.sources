@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://py-oak.github.io/OakFre/apt
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/oakfre-archive-keyring.gpg

@@ -16,7 +16,7 @@ Build the package from a checkout:
 
 ```sh
 sh packaging/build-deb.sh
-sudo apt install ./dist/oakfre-player_1.0.3_all.deb
+sudo apt install ./dist/oakfre-player_1.0.4_all.deb
 ```
 
 Launch **OakFre** from the applications menu, open a media file with it, or run:
@@ -24,6 +24,25 @@ Launch **OakFre** from the applications menu, open a media file with it, or run:
 ```sh
 oakfre-player /path/to/video.mkv
 ```
+
+## Updating
+
+The Debian package configures the signed OakFre APT repository. Update from a terminal with:
+
+```sh
+oakfre update
+```
+
+`oakfre upgrade` is an alias. You can also use APT directly:
+
+```sh
+sudo apt update
+sudo apt upgrade oakfre-player
+```
+
+APT archive signing key fingerprint: `CE31 7D40 5871 3E4F CF1E 93CE FF25 0E63 9F7D 10CD`.
+
+Each published GitHub release updates the APT repository. Repository maintainers must configure the `APT_SIGNING_KEY` Actions secret with the private key matching the fingerprint above.
 
 ## Playback controls
 

@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+usage() {
+    echo "Usage: oakfre {update|upgrade}" >&2
+}
+
+if [ "$#" -ne 1 ]; then
+    usage
+    exit 2
+fi
+
+case "$1" in
+    update|upgrade)
+        if [ "$(id -u)" -eq 0 ]; then
+            apt-get update
+            exec apt-get install --only-upgrade oakfre-player
+        fi
+        if ! command -v sudo >/dev/null 2>&1; then
+            echo "oakfre update requires root privileges or sudo" >&2
+            exit 1
+        fi
+        sudo apt-get update
+        exec sudo apt-get install --only-upgrade oakfre-player
+        ;;
+    *)
+        usage
+        exit 2
+        ;;
+esac
