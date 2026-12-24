@@ -4,7 +4,7 @@ Section: video
 Priority: optional
 Architecture: all
 Depends: ffmpeg, python3, python3-tk
-Maintainer: OakFre Contributors <oakfre@example.invalid>
+Maintainer: OakFre Contributors <pysion-latticed.io@proton.me>
 Description: Independent desktop media player with a custom control window
  OakFre provides a small standalone control window for FFplay, with open,
  play/pause, stop, seek, and volume controls. Video playback uses FFmpeg's
