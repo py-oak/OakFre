@@ -1,9 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect x="8" y="12" width="112" height="104" rx="20" fill="#17232b"/>
-  <path d="M25 29h78v70H25z" fill="#263943" stroke="#83d6bb" stroke-width="4"/>
-  <path d="M54 45v38l32-19z" fill="#83d6bb"/>
-  <circle cx="22" cy="24" r="4" fill="#e9f1f5"/>
-  <circle cx="106" cy="24" r="4" fill="#e9f1f5"/>
-  <circle cx="22" cy="104" r="4" fill="#e9f1f5"/>
-  <circle cx="106" cy="104" r="4" fill="#e9f1f5"/>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#17232b"/>
+  <circle cx="64" cy="62" r="46" fill="#ef6339" opacity=".12"/>
+
+  <g fill="#e75c35">
+    <path d="M41 88c-13-8-17-21-10-31-1 8 3 12 7 14-3-13 3-23 13-31-3 10-1 15 4 19 1-11 6-20 15-28-2 13 3 17 8 22 4-8 4-15 12-22-2 13 3 20 7 27 7 11 3 24-8 31z"/>
+    <path d="M88 91c-8-7-10-15-5-22 0 6 3 8 6 10-1-8 3-14 9-18-1 8 1 11 4 13 5 7 2 14-5 19z" opacity=".85"/>
+    <path d="M25 91c-6-5-7-11-3-16 0 4 2 6 4 7-1-6 2-10 6-13-1 6 1 8 3 10 3 5 1 9-4 12z" opacity=".85"/>
+  </g>
+  <g fill="#ffb84c">
+    <path d="M47 82c-7-6-9-13-5-20 0 5 2 7 5 9-1-8 2-14 7-19-1 8 2 11 5 14 3-6 3-11 8-16-1 9 2 13 5 18 4 7 1 14-6 18z"/>
+    <path d="M87 87c-4-4-5-8-3-12 0 3 1 4 3 5 0-4 2-7 5-10-1 4 1 6 2 7 3 4 1 8-3 10z" opacity=".9"/>
+  </g>
+
+  <path d="M64 100V64m0 17L46 62m18 12 19-18m-19 4L53 49m11 12 12-13" fill="none" stroke="#9a6038" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M64 99V67m0 14L46 62m18 12 19-18m-19 4L53 49m11 12 12-13" fill="none" stroke="#c58145" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M35 63c-3-8 2-15 10-16-1-9 8-15 16-11 5-9 18-8 21 1 9-2 16 6 13 14 9 4 10 16 2 21-2 8-12 11-18 6-6 7-17 6-21-1-8 5-18 1-18-8-7 0-11-6-9-12z" fill="#398e69"/>
+  <path d="M41 59c-1-6 4-10 10-9 0-7 7-10 12-6 4-6 12-5 14 1 6-1 10 4 8 9 6 3 6 10 1 13-1 6-8 7-12 4-4 5-11 4-14-1-5 3-11 0-11-5-5 0-7-3-8-6z" fill="#55b783"/>
+  <g fill="#a9d66d" opacity=".9">
+    <circle cx="47" cy="54" r="2"/>
+    <circle cx="62" cy="46" r="2"/>
+    <circle cx="78" cy="52" r="2"/>
+    <circle cx="52" cy="68" r="2"/>
+    <circle cx="72" cy="67" r="2"/>
+  </g>
+  <path d="M49 104h30" stroke="#c58145" stroke-linecap="round" stroke-width="5"/>
 </svg>
