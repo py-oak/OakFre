@@ -16,7 +16,7 @@ Build the package from a checkout:
 
 ```sh
 sh packaging/build-deb.sh
-sudo apt install ./dist/oakfre-player_1.0.1_all.deb
+sudo apt install ./dist/oakfre-player_1.0.2_all.deb
 ```
 
 Launch **OakFre** from the applications menu, open a media file with it, or run:
