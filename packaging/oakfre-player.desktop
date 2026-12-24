@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=OakFre
+GenericName=Video Player
+Comment=Play media with OakFre and FFmpeg
+Exec=oakfre-player %f
+TryExec=oakfre-player
+Icon=oakfre-player
+Terminal=false
+Categories=AudioVideo;Player;
+MimeType=video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/ogg;audio/mpeg;audio/ogg;audio/flac;audio/wav;
+StartupNotify=false
